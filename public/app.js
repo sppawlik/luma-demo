@@ -124,6 +124,7 @@ async function connect(id, role, h) {
 function lesson(id, auth, role) {
   const teacher = role === 'teacher'
   let s = null, selected = null, showKey = false, conn = 'connecting', others = null, inviteLink = '', busy = false
+  let pending = 0 // moves in flight: until they settle, only the last move reply may replace the optimistic state
 
   const refresh = () => api('state', {id, auth}).then(apply).catch(onError)
   function onError(err) {
@@ -132,8 +133,8 @@ function lesson(id, auth, role) {
     }
     toast(err.message)
   }
-  function apply(next) {
-    if (!next || (s && next.version < s.version)) return
+  function apply(next, fromMove = false) {
+    if (!next || (pending > 0 && !fromMove) || (s && next.version < s.version)) return
     const same = s && JSON.stringify(next.answers) === JSON.stringify(s.answers) && next.checked === s.checked
     s = {...next, key: next.key ?? s?.key}
     if (!same) render() // skip needless re-renders so taps and drags are never interrupted
@@ -144,7 +145,11 @@ function lesson(id, auth, role) {
     if (prev >= 0) answers[prev] = answers[slot]
     answers[slot] = value
     s = {...s, answers, checked: false, correct: null}; selected = null; render() // optimistic
-    try { apply(await api('move', {id, auth, slot, value})) } catch (err) { onError(err); refresh() }
+    pending++
+    try {
+      const next = await api('move', {id, auth, slot, value})
+      if (--pending === 0) apply(next, true) // an earlier reply would undo a later optimistic move
+    } catch (err) { pending--; onError(err); refresh() }
   }
 
   function presenceText() {
