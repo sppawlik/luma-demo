@@ -6,6 +6,7 @@
   "description": "Luma demo: live water-cycle exercise for teacher and student (Vercel + Supabase)",
   "engines": { "node": ">=22.17" },
   "scripts": {
+    "start": "npm run dev",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs && node scripts/dev.mjs",
     "test": "node scripts/build.mjs && node scripts/e2e.mjs"
