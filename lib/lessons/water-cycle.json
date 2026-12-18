@@ -1,0 +1,19 @@
+{
+  "id": "water-cycle",
+  "type": "label-diagram",
+  "title": "The Water Cycle",
+  "task": "Label the diagram",
+  "level": "B1–B2",
+  "minutes": 10,
+  "instruction": "Drag each word to the correct place in the water cycle. You can also tap a word and then tap a field.",
+  "image": "/diagrams/water-cycle.svg",
+  "imageAlt": "Water cycle: sea, clouds, rain over mountains and a river flowing back to the sea",
+  "aspect": [1000, 600],
+  "bank": ["Runoff", "Precipitation", "Evaporation", "Condensation"],
+  "fields": [
+    { "id": "evaporation", "x": 31, "y": 57, "answer": "Evaporation" },
+    { "id": "condensation", "x": 53, "y": 9, "answer": "Condensation" },
+    { "id": "precipitation", "x": 88, "y": 63, "answer": "Precipitation" },
+    { "id": "runoff", "x": 60, "y": 91, "answer": "Runoff" }
+  ]
+}

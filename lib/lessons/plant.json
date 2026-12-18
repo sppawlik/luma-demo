@@ -1,0 +1,19 @@
+{
+  "id": "plant",
+  "type": "label-diagram",
+  "title": "Parts of a Plant",
+  "task": "Label the plant",
+  "level": "A2–B1",
+  "minutes": 5,
+  "instruction": "Drag each word to the correct part of the plant. One word in the bank is not needed.",
+  "image": "/diagrams/plant.svg",
+  "imageAlt": "A flowering plant with leaves, a stem and roots in the soil",
+  "aspect": [1000, 600],
+  "bank": ["Roots", "Seed", "Flower", "Leaf", "Stem"],
+  "fields": [
+    { "id": "flower", "x": 78, "y": 14, "answer": "Flower" },
+    { "id": "leaf", "x": 20, "y": 40, "answer": "Leaf" },
+    { "id": "stem", "x": 20, "y": 63, "answer": "Stem" },
+    { "id": "roots", "x": 22, "y": 86, "answer": "Roots" }
+  ]
+}
