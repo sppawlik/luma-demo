@@ -42,3 +42,5 @@ Aby lokalnie używać Supabase, ustaw zmienne z sekcji niżej przed `npm run dev
 3. Deploy. Sprawdź scenariusz na adresie produkcyjnym: `BASE=https://<adres>.vercel.app node scripts/e2e.mjs`.
 
 Darmowy projekt Supabase usypia się po tygodniu bez ruchu. Przed wysłaniem linku klientce otwórz demo albo wznów projekt w panelu Supabase.
+
+Deploy: automatyczny z gałęzi main przez integrację Vercel z GitHubem.
