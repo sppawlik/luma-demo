@@ -99,6 +99,7 @@ await step('After corrections the score is 4/4; after reload both see the same s
   await teacher.locator('.score', {hasText: '4/4'}).waitFor()
   await student.reload(); await teacher.reload()
   await student.locator('.score', {hasText: '4/4'}).waitFor()
+  await teacher.locator('.score', {hasText: '4/4'}).waitFor() // the reloaded teacher page may still be loading
   assert.deepEqual(await answers(student), await answers(teacher))
   assert.deepEqual(await answers(student), ['Evaporation', 'Condensation', 'Precipitation', 'Runoff'])
 })

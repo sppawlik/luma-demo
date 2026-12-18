@@ -211,9 +211,12 @@ function lesson(id, auth, role) {
   }
 
   // --- teacher actions ---
+  // Resolves once no move of this page is on its way to the server.
+  const settled = () => new Promise(ok => { const wait = () => pending ? setTimeout(wait, 50) : ok(); wait() })
   async function act(name) {
     try {
       if (name === 'key') { showKey = !showKey; return render() }
+      await settled() // check, reset and PDF must see the last move, not race it
       if (name === 'invite') {
         const {invite} = await api('invite', {id, auth})
         inviteLink = `${location.origin}/#join=${id}.${invite}`
@@ -224,7 +227,7 @@ function lesson(id, auth, role) {
         busy = true; render()
         try {
           const blob = await api('pdf', {id, auth})
-          const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(blob), download: 'water-cycle.pdf'})
+          const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(blob), download: (s?.lesson?.id ?? 'lesson') + '.pdf'})
           a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
         } finally { busy = false; render() }
         return
